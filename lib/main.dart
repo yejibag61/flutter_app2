@@ -10,15 +10,34 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-        home: Scaffold(
-          body: Row(
-            children: [
-              Container(width: 50, color:Colors.red,),
-              Container(width: 50, color:Colors.green,),
-              Container(width: 50, color:Colors.blue,)
-            ],
-          ),
-        )
+      home: Scaffold(
+
+        appBar: AppBar(
+          title: const Text('2 x 2 정사각형'),
+          backgroundColor: Colors.blue,
+        ),
+
+        body: Column(
+          children: [
+            Expanded(
+                child: Row(
+                  children: [
+                    Expanded(child: Container(color: Colors.red,)),
+                    Expanded(child: Container(color: Colors.green,)),
+                  ],
+                )
+            ),
+            Expanded(
+                child: Row(
+                  children: [
+                    Expanded(child: Container(color: Colors.blue,)),
+                    Expanded(child: Container(color: Colors.orange,)),
+                  ],
+                )
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
