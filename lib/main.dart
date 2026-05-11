@@ -1,93 +1,139 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyApp());
+  print("메인실행");
+  runApp(MyApp());
 }
+
+// class MyApp extends StatefulWidget {
+//   const MyApp({super.key});
+//
+//   @override
+//   State<MyApp> createState() => _MyAppState();
+// }
+//
+// class _MyAppState extends State<MyApp> {
+//   @override
+//   Widget build(BuildContext context) {
+//     return MaterialApp(
+//       home: Scaffold(),
+//     );
+//   }
+// }
+
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
+
+    print("build() 함수 호출");
+
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
+      home: CountWidget(),
+    );
+  }
+}
 
-      home: Scaffold(
-        backgroundColor: const Color(0xFFF8F3F6),
+class CountWidget extends StatefulWidget {
+  const CountWidget({super.key});
 
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
+  @override
+  State<CountWidget> createState() => _CountWidgetState();
+}
 
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                const SizedBox(height: 30),
+class _CountWidgetState extends State<CountWidget> {
 
-                Image.asset(
-                  "asset/img/img.png",
-                  height: 300,
-                ),
+  int count = 0;
+  int num = 0;
 
-                const SizedBox(height: 30),
+  void _increment(){
+    setState(() {
+      count++;
+    });
+  }
 
-                const Text(
-                  "NeedLework",
-                  style: TextStyle(
-                    fontSize: 40,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+  @override
+  void initState() {
+    super.initState();
+    print(" initState() 호출");
+  }
 
-                const SizedBox(height: 10),
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    print(" didChangeDependencies() 호출");
+  }
 
-                const Text(
-                  "is voguish",
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+  @override
+  Widget build(BuildContext context) {
 
-                const SizedBox(height: 20),
+    print("스테이트 풀 build()");
 
-                const Text(
-                  "Handicraft lessons from\n the best designers",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.grey,
-                    fontSize: 16,
-                  ),
-                ),
-
-
-                Container(
-                  width: double.infinity,
-                  height: 60,
-
-                  decoration: ElevatedButton(
-                    color: Colors.brown,
-                  ),
-
-                  child: const Center(
-                    child: Text(
-                      "Get Started",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 18,
-                      ),
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 20),
-              ],
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("카운터 앱"),
+      ),
+      body: Center(
+        child: Column(
+          children: [
+            Text("카운트: $count"),
+            ElevatedButton(
+                onPressed:_increment,
+                child: Text("증가")
             ),
-          ),
+            ElevatedButton(
+                onPressed:(){
+                  setState(() {
+                    count--;
+                  });
+                },
+                child: Text("감소")
+            )
+
+
+          ],
         ),
       ),
     );
   }
 }
+
+
+
+
+
+
+
+
+// class MyApp extends StatelessWidget {
+//   MyApp({super.key});
+//
+//   int count = 0;
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return MaterialApp(
+//       home: Scaffold(
+//         appBar: AppBar(),
+//         body: Center(
+//           child: Column(
+//             children: [
+//               Text("카운트:$count",style: Theme.of(context).textTheme.displaySmall,),
+//               ElevatedButton(
+//                   onPressed: (){
+//                     count++;//count = count + 1
+//                     print(count);
+//                   },
+//                   child: Text("증가",style:Theme.of(context).textTheme.displaySmall,)
+//               )
+//             ],
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+// }
 
 
